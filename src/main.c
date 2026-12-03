@@ -198,6 +198,12 @@ int main(int argc, char **argv)
      * shows or queues it, as XDK 3925 does in Halo. The toolkit traps it only
      * when asked. */
     xr_default("RECOMP_PGRAPH_TRAP", "1", 0);
+    /* XPP's synchronous USB requests (0x00178812, 0x00179709, 0x00179A52)
+     * wait on an event they build on the stack, with no KeInitializeEvent.
+     * Without a host event for it the wait fails at once, the request's
+     * frame is gone when it completes, and the driver later walks it (a
+     * crash in 0x0017C3EC at the first rumble). */
+    xr_default("RECOMP_TITLE_KEVENTS", "1", 0);
     /* The environment defaults every game shares (static-cling's
      * xr_defaults.c); set any of them yourself to override. Vblanks are
      * needed: queued flips are shown at them. */
