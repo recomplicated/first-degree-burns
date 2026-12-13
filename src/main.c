@@ -58,9 +58,6 @@ int recomp_dispatch_init(void);
 #define BO1_D3D_DEVICE  0x00138C00u
 #define BO1_FENCE_PUT   0x30u
 #define BO1_FENCE_GET   0x34u
-/* No far-fence event in this D3D: its only kernel wait (0x00129750) is the
- * vblank event at mode set. */
-#define BO1_WAKE_EVENT  0u
 
 #ifndef BO1_DEFAULT_GAME_DIR
 #define BO1_DEFAULT_GAME_DIR "game\\bo1"
@@ -103,7 +100,6 @@ static BOOL load_xbe(const char *path, void **out_data, size_t *out_size)
  * the device again (Halo did, at boot) would otherwise have the GPU's progress
  * land in the freed word, and the next Present would wait for ever. */
 extern void nv2a_pb_set_semaphore_target(uint32_t guest_va);
-extern void nv2a_pb_set_wake_event(uint32_t guest_va);
 
 static DWORD WINAPI fence_target(LPVOID arg)
 {
@@ -116,8 +112,6 @@ static DWORD WINAPI fence_target(LPVOID arg)
             uint32_t word = *(volatile const uint32_t *)(mem + dev + BO1_FENCE_GET);
             if (word && xr_guest_readable(word, 4) && (word != last_word || dev != last_dev)) {
                 nv2a_pb_set_semaphore_target(word);
-                if (BO1_WAKE_EVENT)
-                    nv2a_pb_set_wake_event(dev + BO1_WAKE_EVENT);
                 fprintf(stderr, "[FENCE] semaphore target 0x%08X (device 0x%08X)\n",
                         word, dev);
                 last_dev = dev;
@@ -134,10 +128,7 @@ static void fence_start(void)
         fprintf(stderr, "[FENCE] g_pDevice not known yet: no fence registered\n");
         return;
     }
-    if (getenv("RECOMP_PB_EXEC") && *getenv("RECOMP_PB_EXEC"))
-        CloseHandle(CreateThread(NULL, 0, fence_target, NULL, 0, NULL));
-    else
-        xbox_Nv2aMirrorFence(BO1_D3D_DEVICE, BO1_FENCE_PUT, BO1_FENCE_GET);
+    CloseHandle(CreateThread(NULL, 0, fence_target, NULL, 0, NULL));
 }
 
 /* From the toolkit's nv2a_mmio_hook.h (declared here to keep its platform
@@ -195,9 +186,8 @@ int main(int argc, char **argv)
     /* Present's flip is a software method: SET_ZSTENCIL_CLEAR_VALUE carries
      * the frame's address and NO_OPERATION 1 (now) or 2 (at the vblank) traps
      * to the interrupt routine (0x00131C10), whose handler (0x00131960)
-     * shows or queues it, as XDK 3925 does in Halo. The toolkit traps it only
-     * when asked. */
-    xr_default("RECOMP_PGRAPH_TRAP", "1", 0);
+     * shows or queues it, as XDK 3925 does in Halo. The toolkit traps it the
+     * same way. */
     /* XPP's synchronous USB requests (0x00178812, 0x00179709, 0x00179A52)
      * wait on an event they build on the stack, with no KeInitializeEvent.
      * Without a host event for it the wait fails at once, the request's
