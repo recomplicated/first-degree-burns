@@ -6,7 +6,7 @@ Title ID 41430006), produced by statically recompiling the game's
 (with fixes, on [a fork](https://github.com/rtaranu/xboxrecomp)), drawing
 with the toolkit's Vulkan renderer.
 
-Status: bring-up. The first build boots to the title screen at 60 fps; menus and races are untested.
+Status: playable in-game.
 
 It shares its toolkit fork and tools with
 [Third Degree Burns](https://github.com/rtaranu/third-degree-burns)
