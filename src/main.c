@@ -194,7 +194,7 @@ int main(int argc, char **argv)
      * frame is gone when it completes, and the driver later walks it (a
      * crash in 0x0017C3EC at the first rumble). */
     xr_default("RECOMP_TITLE_KEVENTS", "1", 0);
-    /* The environment defaults every game shares (static-cling's
+    /* The environment defaults every game shares (common/'s
      * xr_defaults.c); set any of them yourself to override. Vblanks are
      * needed: queued flips are shown at them. */
     xr_defaults_common(headless);
