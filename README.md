@@ -67,7 +67,9 @@ Then:
 5. Run: `bin\bo1.exe` (options: `--headless`, `--game-dir DIR` instead of
    `../extracted/bo1`, `--seconds N`)
 
-Saves go to `saves\bo1`, an emulated Xbox hard disk.
+Saves go to `saves\bo1`, an emulated Xbox hard disk. The game opens no console:
+what it prints goes to `logs\bo1.log`, written afresh by each start, or to
+wherever stderr is redirected.
 
 The bring-up playbook is `common/docs/playbook/README.md`.
 
