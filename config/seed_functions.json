@@ -2,5 +2,22 @@
  {
   "start": "0x00175344",
   "note": "XPP: a push ebp / mov ebp,esp start that only a pointer in the image reaches (tools/missed_prologues.py after the first regen)."
- }
+ },
+ {"start": "0x00017EAA", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x0001807A", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x000608D3", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x00060930", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x00061EA2", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x000621B6", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x0006241E", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x00062762", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x00064256", "note": "pointer at 0x0018FA52 (missing_functions.py)"},
+ {"start": "0x0006519D", "note": "pointer at 0x0018FA56 (missing_functions.py)"},
+ {"start": "0x000655A1", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x000668E7", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x00066B1D", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x00066BDF", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x00066F2C", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x00067048", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x00067318", "note": "__finally handler (missing_functions.py)"}
 ]
